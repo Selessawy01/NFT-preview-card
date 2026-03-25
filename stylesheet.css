@@ -1,0 +1,179 @@
+/* In your style.css file */
+
+
+/* ============== RESET & BASE ============== */
+*, *::after, *::before {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+}
+html, body {
+        overflow-x: hidden;
+        font-family: "Outfit", sans-serif;
+        
+}
+
+img {   display: block;
+        max-width: 100%;  
+}
+
+/* ============== THEME VARIABLES ============== */
+
+:root {
+        --clr-white:#FFFFFF;
+        --clr-black:#000000;
+        
+        --clr-blue-950 : #0D192C;
+        --clr-blue-900 : #15263F;
+        --clr-blue-800 : #2E405A;
+        --clr-blue-500 : #8BACD9;
+
+        --clr-cyan     : #00FFF8;
+        --clr-cyan-opacity:  rgb(0 255 248 / 0.5);
+
+        /* Font weights & size */
+         --ft-w-300: 300;
+         --ft-w-400: 400;
+         --ft-w-600: 600;  
+
+         --ft-s-18: 18px;
+
+        /* Spacing */
+        --spacing-0  : 0px;
+        --spacing-100: 8px;
+        --spacing-200: 16px;
+        --spacing-300: 24px;
+}
+
+/* ============== LAYOUT ============== */
+
+body {  margin:var(--spacing-0);
+        background-color: var(--clr-blue-950); 
+}
+
+main { 
+        display:flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height:100vh;
+}
+
+/* ============== CARD COMPONENT ============== */
+.card {
+    background-color: var(--clr-blue-900);
+    padding:var(--spacing-300);
+    border-radius: 15px;
+    margin-inline: auto;
+    max-width:21.875rem;
+}
+.card__img-wrapper{
+    position: relative;
+      overflow: hidden;
+}
+.card__overlay {
+    background-color: var(--clr-cyan-opacity);
+    position: absolute;
+    inset:0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    opacity:0;
+    
+  transition: opacity 0.3s ease;
+}
+/*Card Image*/
+.card__img{
+    border-radius: 8px;
+    margin-bottom: var(--spacing-300);
+    transition: transform 0.3s ease;
+}
+
+/*Card title and Description Info*/
+.card__title { 
+    color : var(--clr-white);
+    margin-bottom: 18px;
+    font-size: 1.375rem;
+    line-height: 125%;
+    letter-spacing:0;
+    font-weight: var(--ft-w-400);
+}
+
+.card__description { 
+    color:var(--clr-blue-500);
+    margin-bottom: var(--spacing-300);
+    font-size: 1.125rem;
+    line-height:145%;
+    letter-spacing:0px;
+    font-weight: var(--ft-w-300);
+}
+
+.card__info {
+    display:flex;
+    justify-content: space-between;
+}
+.card__price ,
+.card__time { 
+    display:flex;
+    gap:var(--spacing-100); 
+    align-items: center;
+    font-size: 1rem;
+}
+
+.card__price-value { 
+    color:var(--clr-cyan);     
+    font-weight: var(--ft-w-600); 
+} 
+.card__time-value { 
+    color:var(--clr-blue-500); 
+    font-weight: var(--ft-w-400); 
+}
+
+/*Section divider*/
+.card__divider{ 
+    margin-top:var(--spacing-300);
+    height:1px;
+    background-color: var(--clr-blue-800);
+}
+
+/* User Profile section */
+.card__user { 
+    display: flex;
+    margin-top: var(--spacing-300);
+    flex-direction: row;
+    align-items: center;
+    gap:var(--spacing-200);
+    font-size: 1rem;
+    line-height:125%;
+}
+.card__avatar{
+    width:33px;
+    border: 1px solid var(--clr-white);
+    border-radius: 50%;
+}
+.card__creation { 
+    color:var(--clr-blue-500);
+    font-weight: var(--ft-w-400);
+}
+.card__name { 
+    color:var(--clr-white);
+    font-weight: var(--ft-w-600);
+}
+
+/* ============== INTERACTION ============== */
+.card:hover .card__img,
+.card:focus-within .card__img {
+    transform: scale(1.05);
+}
+.card:hover .card__overlay,
+.card:focus-within .card__overlay{
+    opacity:1;
+}
+.card:hover .card__title,
+.card:focus-within .card__title,
+.card:hover .card__name,
+.card:focus-within .card__name {
+    color: var(--clr-cyan);
+}
